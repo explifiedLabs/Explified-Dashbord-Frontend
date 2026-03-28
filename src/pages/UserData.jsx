@@ -9,7 +9,10 @@ import {
 import { USERS_DARK, USERS_MID, USERS_GRADIENT_HERO } from '../theme/sectionThemes';
 
 const metricCard =
-  'overflow-hidden border-l-[6px] border-l-[#1E293B] rounded-[12px] border border-[#e0e7ff] bg-white p-4 shadow-[0_1px_0_rgba(28,31,40,0.02)] dark:border-indigo-900/40 dark:bg-dark-card';
+  'overflow-hidden border-l-[6px] rounded-[12px] border border-[#e0e7ff] bg-white p-4 shadow-sm dark:border-indigo-900/40 dark:bg-dark-card';
+
+const baseCard =
+  'overflow-hidden rounded-[12px] border border-white/60 bg-white/40 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px]';
 
 import { userStats, users } from '../utils/userData';
 import UsersTable from '../components/users/UsersTable';
@@ -19,52 +22,50 @@ export default function UserData() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-white/40 bg-white/60 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.05)] backdrop-blur-md dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-sm" style={{ backgroundColor: USERS_DARK }}>
-              <Users size={22} />
-            </div>
-            <div>
-              <h1 className="text-[18px] font-bold text-[#1a1d23] dark:text-dark-text">User directory</h1>
-              <p className="text-[11px] font-medium" style={{ color: USERS_MID }}>
-                Accounts, roles, and usage — analytics theme for this section
-              </p>
-            </div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-sm" style={{ backgroundColor: '#1E293B' }}>
+            <Users size={22} />
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] bg-white px-3 py-1.5 text-xs font-medium text-[#616a82] transition hover:bg-[#f7f8fc] dark:border-dark-border dark:bg-dark-card dark:text-dark-muted dark:hover:bg-dark-border"
-            >
-              <SlidersHorizontal size={13} />
-              Filter
-            </button>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] bg-white px-3 py-1.5 text-xs font-medium text-[#616a82] transition hover:bg-[#f7f8fc] dark:border-dark-border dark:bg-dark-card dark:text-dark-muted dark:hover:bg-dark-border"
-            >
-              <Download size={13} />
-              Export
-            </button>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 text-xs font-medium text-white shadow-sm transition hover:opacity-90"
-              style={{ backgroundColor: USERS_DARK }}
-            >
-              <UserPlus size={13} />
-              Add User
-            </button>
+          <div>
+            <h1 className="text-[18px] font-bold text-[#1a1d23] dark:text-dark-text">User directory</h1>
+            <p className="text-[11px] font-medium" style={{ color: USERS_MID }}>
+              Accounts, roles, and usage — analytics theme for this section
+            </p>
           </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition"
+          >
+            <SlidersHorizontal size={13} />
+            Filter
+          </button>
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition"
+          >
+            <Download size={13} />
+            Export
+          </button>
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 text-xs font-medium text-white shadow-sm transition hover:opacity-90"
+            style={{ backgroundColor: '#1E293B' }}
+          >
+            <UserPlus size={13} />
+            Add User
+          </button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {userStats.map((stat) => (
-          <div key={stat.title} className={metricCard}>
-            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#8a8fa8] dark:text-dark-muted">
+          <div key={stat.title} className={metricCard} style={{ borderLeftColor: USERS_DARK }}>
+            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#1a1d23] dark:text-dark-text">
               <span className="inline-flex items-center gap-1.5">
-                <stat.icon size={13} />
+                <stat.icon size={13} className="text-[#1a1d23] dark:text-dark-text" />
                 {stat.title}
               </span>
             </div>
@@ -87,7 +88,7 @@ export default function UserData() {
         ))}
       </div>
 
-      <div className={`${metricCard} !p-0 overflow-hidden`}>
+      <div className={`${baseCard} !p-0 overflow-hidden`} style={{ borderLeftColor: `${USERS_DARK}33` }}>
         <div className="flex flex-col gap-3 border-b border-[#e8eaf2] bg-[#f8f9fc] px-5 py-4 dark:border-dark-border dark:bg-dark-bg sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <Users size={14} style={{ color: USERS_DARK }} />

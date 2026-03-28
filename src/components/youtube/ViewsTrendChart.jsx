@@ -3,11 +3,11 @@ import { TrendingUp } from 'lucide-react';
 import { YT_RED, YT_RED_DARK, YT_RED_DEEP, YT_RED_BORDER } from '../../theme/sectionThemes';
 
 const metricCard =
-  'rounded-[12px] border border-[#fde8e8] bg-white p-4 shadow-[0_1px_0_rgba(28,31,40,0.02)] dark:border-red-900/35 dark:bg-dark-card';
+  'rounded-[12px] border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(255,100,100,0.04)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px]';
 
 export default function ViewsTrendChart() {
   return (
-    <div className={`${metricCard} flex flex-col border-[#fde8e8] dark:border-red-900/30`}>
+    <div className={`${metricCard} flex flex-col`} style={{ borderLeftColor: `${YT_RED}33` }}>
       <div className="mb-3 flex items-center justify-between">
         <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">
           <TrendingUp size={13} style={{ color: YT_RED }} />

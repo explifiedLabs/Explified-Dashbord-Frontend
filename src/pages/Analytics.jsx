@@ -8,13 +8,13 @@ import SessionBreakdown from '../components/dashboard/SessionBreakdown';
 import TrafficSourcesChart from '../components/dashboard/TrafficSourcesChart';
 
 export default function Analytics() {
-  const [timeRange, setTimeRange] = useState('7D');
+  const [timeRange, setTimeRange] = useState('7 D');
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/40 bg-white/60 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.05)] backdrop-blur-md dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg text-white" style={{ backgroundColor: BRAND_DARK }}>
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg text-white shadow-sm" style={{ backgroundColor: '#1E293B' }}>
             <Sparkles size={20} />
           </div>
           <div>
@@ -23,30 +23,36 @@ export default function Analytics() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card p-0.5">
+          <div className="flex rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card p-0.5">
             <button
-              onClick={() => setTimeRange('7D')}
+              onClick={() => setTimeRange('7 D')}
               className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
-                timeRange === '7D' ? 'text-white' : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
+                timeRange === '7 D' ? 'text-white bg-[#1E293B]' : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
               }`}
-              style={timeRange === '7D' ? { backgroundColor: BRAND_DARK } : {}}
             >
-              7D
+              7 D
             </button>
             <button
-              onClick={() => setTimeRange('30D')}
+              onClick={() => setTimeRange('15 D')}
               className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
-                timeRange === '30D' ? 'text-white' : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
+                timeRange === '15 D' ? 'text-white bg-[#1E293B]' : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
               }`}
-              style={timeRange === '30D' ? { backgroundColor: BRAND_TINT_3 } : {}}
             >
-              30D
+              15 D
+            </button>
+            <button
+              onClick={() => setTimeRange('30 D')}
+              className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
+                timeRange === '30 D' ? 'text-white bg-[#1E293B]' : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
+              }`}
+            >
+              30 D
             </button>
           </div>
-          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border transition">
+          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition">
             <SlidersHorizontal size={13} />Filter
           </button>
-          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border transition">
+          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition">
             <Download size={13} />Export
           </button>
         </div>

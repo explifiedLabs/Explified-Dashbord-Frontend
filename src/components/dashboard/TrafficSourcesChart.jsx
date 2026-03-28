@@ -11,7 +11,7 @@ const trafficSources = [
 
 export default function TrafficSourcesChart() {
   return (
-    <div className="flex flex-col rounded-[12px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card p-4 shadow-[0_1px_0_rgba(28,31,40,0.02)]">
+    <div className="flex flex-col rounded-[12px] border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px]" style={{ borderLeftColor: `${BRAND_DARK}33` }}>
       <div className="mb-3 flex items-center justify-between">
         <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">
           <Globe size={13} className="text-[#8a8fa8] dark:text-dark-muted" />

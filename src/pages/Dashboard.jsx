@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { SlidersHorizontal, Download } from 'lucide-react';
-import CompanyLogo from '../components/CompanyLogo';
+
 import {
   MetricStatCard,
   UserActivityChart,
@@ -16,52 +16,50 @@ import { BRAND_DARK, BRAND_TINT_3 } from '../theme/brandColors';
 import { metrics } from '../utils/dashboardData';
 
 export default function Dashboard() {
-  const [timeRange, setTimeRange] = useState('7D');
+  const [timeRange, setTimeRange] = useState('7 D');
 
   return (
     <div className="space-y-5">
-      <div
-        className="rounded-xl border border-white/40 bg-white/60 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.05)] backdrop-blur-md dark:border-white/10 dark:bg-dark-card/60 sm:p-5"
-        style={{ boxShadow: '0 0 0 1px rgba(112, 174, 185, 0.12) inset' }}
-      >
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <CompanyLogo />
-            <div>
-              <h1 className="text-[18px] font-bold text-[#1a1d23] dark:text-dark-text">Dashboard</h1>
-              <p className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">
-                Explified Analytics — main overview (company teal theme)
-              </p>
-            </div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
+        <div className="flex items-center gap-3">
+          <img src="/logo.png" alt="Explified" className="h-10 w-10 shrink-0 rounded-xl object-contain shadow-sm" />
+          <div>
+            <h1 className="text-[18px] font-bold text-[#1a1d23] dark:text-dark-text">Dashboard</h1>
+            <p className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">
+              Explified Analytics — main overview
+            </p>
           </div>
+        </div>
         <div className="flex items-center gap-2">
-          <div className="flex rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card p-0.5">
+          <div className="flex rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card p-0.5">
             <button
-              onClick={() => setTimeRange('7D')}
-              className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
-                timeRange === '7D' ? 'text-white' : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
-              }`}
-              style={timeRange === '7D' ? { backgroundColor: BRAND_DARK } : {}}
+              onClick={() => setTimeRange('7 D')}
+              className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${timeRange === '7 D' ? 'text-white bg-[#1E293B]' : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
+                }`}
             >
-              7D
+              7 D
             </button>
             <button
-              onClick={() => setTimeRange('30D')}
-              className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
-                timeRange === '30D' ? 'text-white' : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
-              }`}
-              style={timeRange === '30D' ? { backgroundColor: BRAND_TINT_3 } : {}}
+              onClick={() => setTimeRange('15 D')}
+              className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${timeRange === '15 D' ? 'text-white bg-[#1E293B]' : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
+                }`}
             >
-              30D
+              15 D
+            </button>
+            <button
+              onClick={() => setTimeRange('30 D')}
+              className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${timeRange === '30 D' ? 'text-white bg-[#1E293B]' : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
+                }`}
+            >
+              30 D
             </button>
           </div>
-          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border transition">
+          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition">
             <SlidersHorizontal size={13} />Filter
           </button>
-          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border transition">
+          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition">
             <Download size={13} />Export
           </button>
-        </div>
         </div>
       </div>
 

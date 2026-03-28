@@ -25,75 +25,79 @@ import { channelStats, recentVideos } from '../utils/youtubeData';
 import ViewsTrendChart from '../components/youtube/ViewsTrendChart';
 
 const metricCard =
-  'overflow-hidden border-l-[6px] rounded-[12px] border border-[#fde8e8] bg-white p-4 shadow-[0_1px_0_rgba(28,31,40,0.02)] dark:border-red-900/35 dark:bg-dark-card';
+  'overflow-hidden border-l-[6px] rounded-[12px] border border-[#fde8e8] bg-white p-4 shadow-sm dark:border-red-900/40 dark:bg-dark-card';
 
 export default function YouTube() {
-  const [timeRange, setTimeRange] = useState('7D');
+  const [timeRange, setTimeRange] = useState('7 D');
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-white/40 bg-white/60 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.05)] backdrop-blur-md dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <div
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white shadow-md ring-1 ring-black/5"
-              style={{ background: YT_GRADIENT }}
-              title="YouTube"
-            >
-              <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden>
-                <path
-                  fill="currentColor"
-                  d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-5.8 31 31 0 0 0-.5-5.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"
-                />
-              </svg>
-            </div>
-            <div>
-              <h1 className="text-[18px] font-bold tracking-tight text-[#1a1d23] dark:text-dark-text">YouTube Analytics</h1>
-              <p className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">Channel performance</p>
-            </div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
+        <div className="flex items-center gap-3">
+          <div
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white shadow-md ring-1 ring-black/5"
+            style={{ backgroundColor: YT_RED }}
+            title="YouTube"
+          >
+            <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden>
+              <path
+                fill="currentColor"
+                d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-5.8 31 31 0 0 0-.5-5.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"
+              />
+            </svg>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-[7px] border border-[#e8eaf2] bg-white p-0.5 dark:border-dark-border dark:bg-dark-card">
-              <button
-                type="button"
-                onClick={() => setTimeRange('7D')}
-                className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
-                  timeRange === '7D'
-                    ? 'text-white'
-                    : 'text-[#616a82] hover:bg-[#f7f8fc] dark:text-dark-muted dark:hover:bg-dark-border'
-                }`}
-                style={timeRange === '7D' ? { backgroundColor: BRAND_DARK } : {}}
-              >
-                7D
-              </button>
-              <button
-                type="button"
-                onClick={() => setTimeRange('30D')}
-                className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
-                  timeRange === '30D'
-                    ? 'text-white'
-                    : 'text-[#616a82] hover:bg-[#f7f8fc] dark:text-dark-muted dark:hover:bg-dark-border'
-                }`}
-                style={timeRange === '30D' ? { backgroundColor: BRAND_TINT_3 } : {}}
-              >
-                30D
-              </button>
-            </div>
+          <div>
+            <h1 className="text-[18px] font-bold tracking-tight text-[#1a1d23] dark:text-dark-text">YouTube Analytics</h1>
+            <p className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">Channel performance</p>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card p-0.5">
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] bg-white px-3 py-1.5 text-xs font-medium text-[#616a82] transition hover:bg-[#f7f8fc] dark:border-dark-border dark:bg-dark-card dark:text-dark-muted dark:hover:bg-dark-border"
+              onClick={() => setTimeRange('7 D')}
+              className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
+                timeRange === '7 D' ? `text-white bg-[${YT_RED}]` : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
+              }`}
+              style={timeRange === '7 D' ? { backgroundColor: YT_RED } : {}}
             >
-              <SlidersHorizontal size={13} />
-              Filter
+              7 D
             </button>
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] bg-white px-3 py-1.5 text-xs font-medium text-[#616a82] transition hover:bg-[#f7f8fc] dark:border-dark-border dark:bg-dark-card dark:text-dark-muted dark:hover:bg-dark-border"
+              onClick={() => setTimeRange('15 D')}
+              className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
+                timeRange === '15 D' ? `text-white bg-[${YT_RED}]` : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
+              }`}
+              style={timeRange === '15 D' ? { backgroundColor: YT_RED } : {}}
             >
-              <Download size={13} />
-              Export
+              15 D
+            </button>
+            <button
+              type="button"
+              onClick={() => setTimeRange('30 D')}
+              className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
+                timeRange === '30 D' ? `text-white bg-[${YT_RED}]` : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
+              }`}
+              style={timeRange === '30 D' ? { backgroundColor: YT_RED } : {}}
+            >
+              30 D
             </button>
           </div>
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition"
+          >
+            <SlidersHorizontal size={13} />
+            Filter
+          </button>
+          <button
+            type="button"
+            className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition"
+          >
+            <Download size={13} />
+            Export
+          </button>
         </div>
       </div>
 
@@ -104,9 +108,9 @@ export default function YouTube() {
             className={`${metricCard} border-[#fde8e8] dark:border-red-900/40`}
             style={{ borderLeftColor: YT_RED }}
           >
-            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#8a8fa8] dark:text-dark-muted">
+            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#1a1d23] dark:text-dark-text">
               <span className="inline-flex items-center gap-1.5">
-                <stat.icon size={16} style={{ color: YT_RED }} />
+                <stat.icon size={16} className="text-[#1a1d23] dark:text-dark-text" />
                 {stat.title}
               </span>
             </div>
@@ -130,7 +134,7 @@ export default function YouTube() {
       </div>
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <div className={`${metricCard} border-[#fde8e8] dark:border-red-900/30`}>
+        <div className="rounded-[12px] border border-white/60 bg-white/40 p-5 shadow-[0_8px_32px_0_rgba(255,100,100,0.04)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px]" style={{ borderLeftColor: `${YT_RED}33` }}>
           <div className="mb-4 flex items-center justify-between">
             <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">
               <Video size={13} style={{ color: YT_RED }} />

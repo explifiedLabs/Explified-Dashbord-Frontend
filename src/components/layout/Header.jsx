@@ -8,7 +8,7 @@ export default function Header() {
 
   return (
     <header className="flex h-[60px] items-center justify-between border-b border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card px-6">
-      <div className="flex w-full max-w-[280px] items-center gap-2 rounded-lg border border-[#e8eaf2] dark:border-dark-border bg-[#fafbfd] dark:bg-dark-bg px-3 py-2">
+      <div className="flex w-full max-w-[450px] items-center gap-2 rounded-lg border border-[#e8eaf2] dark:border-dark-border bg-[#fafbfd] dark:bg-dark-bg px-3 py-2">
         <Search size={14} className="text-[#b0b5c9] dark:text-dark-muted" />
         <input
           type="text"

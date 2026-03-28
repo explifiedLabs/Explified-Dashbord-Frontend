@@ -1,12 +1,12 @@
 import React from 'react';
-import { RefreshCw, Plug, CheckCircle2, AlertCircle, Clock } from 'lucide-react';
+import { RefreshCw, Plug, CheckCircle2, AlertCircle, Clock, CreditCard, Zap, ShoppingCart, BarChart3, Mail } from 'lucide-react';
 import { BRAND_DARK } from '../../theme/brandColors';
 import { INTEGRATION_GRADIENT_BAR } from '../../theme/sectionThemes';
 
 const integrations = [
   {
     name: 'Stripe',
-    icon: '💳',
+    icon: CreditCard,
     iconBg: '#635bff',
     category: 'Finance & billing',
     description: 'Card payments, invoicing, and subscription revenue sync into Explified.',
@@ -17,7 +17,7 @@ const integrations = [
   },
   {
     name: 'Zapier',
-    icon: '⚡',
+    icon: Zap,
     iconBg: '#ff4a00',
     category: 'Automation',
     description: 'Trigger workflows when CMS events fire (new user, publish, form).',
@@ -28,7 +28,7 @@ const integrations = [
   },
   {
     name: 'Shopify',
-    icon: '🛒',
+    icon: ShoppingCart,
     iconBg: '#96bf48',
     category: 'Commerce',
     description: 'Product catalog and orders; inventory counts for dashboard KPIs.',
@@ -39,7 +39,7 @@ const integrations = [
   },
   {
     name: 'Google Analytics',
-    icon: '📊',
+    icon: BarChart3,
     iconBg: '#f9ab00',
     category: 'Analytics',
     description: 'Web traffic and conversion data for Explified marketing pages.',
@@ -50,7 +50,7 @@ const integrations = [
   },
   {
     name: 'Mailchimp',
-    icon: '📧',
+    icon: Mail,
     iconBg: '#ffe01b',
     category: 'Marketing',
     description: 'Audience lists and campaign performance for newsletter cohorts.',
@@ -88,7 +88,7 @@ function StatusBadge({ status }) {
 
 export default function IntegrationsList() {
   return (
-    <div className="rounded-[12px] border border-[#e8eaf2] bg-white p-5 shadow-[0_1px_0_rgba(28,31,40,0.02)] dark:border-dark-border dark:bg-dark-card">
+    <div className="rounded-[12px] border border-white/60 bg-white/40 p-5 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px]" style={{ borderLeftColor: `${BRAND_DARK}33` }}>
       <div className="mb-2 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
           <div
@@ -131,7 +131,7 @@ export default function IntegrationsList() {
         {integrations.map((item) => (
           <div
             key={item.name}
-            className="rounded-xl border border-[#e8eaf2] px-3 py-3 transition hover:border-[#d0d5e3] dark:border-dark-border dark:hover:border-dark-muted lg:px-4"
+            className="rounded-xl border border-white/40 bg-white/20 px-3 py-3 backdrop-blur-md transition hover:bg-white/40 dark:border-white/5 dark:bg-dark-bg/40 lg:px-4"
           >
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
               <div className="flex items-start gap-3">
@@ -146,7 +146,7 @@ export default function IntegrationsList() {
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg shadow-sm"
                   style={{ backgroundColor: `${item.iconBg}22` }}
                 >
-                  {item.icon}
+                  <item.icon size={18} style={{ color: item.iconBg }} />
                 </div>
                 <div className="min-w-0">
                   <p className="text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">{item.name}</p>

@@ -1,13 +1,13 @@
 import React from 'react';
 import { BarChart3, TrendingUp, TrendingDown } from 'lucide-react';
-import { BRAND_MID, DELTA_NEGATIVE } from '../../theme/brandColors';
+import { BRAND_DARK, BRAND_MID, DELTA_NEGATIVE } from '../../theme/brandColors';
 import { getStatusColor, getProgressColor } from '../../utils/vtrackerData';
 
-const metricCard = 'rounded-[12px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card p-4 shadow-[0_1px_0_rgba(28,31,40,0.02)]';
+const metricCard = 'rounded-[12px] border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px]';
 
 export default function TrackerList({ trackers }) {
   return (
-    <div className={`${metricCard}`}>
+    <div className={`${metricCard}`} style={{ borderLeftColor: `${BRAND_DARK}33` }}>
       <div className="mb-4 flex items-center justify-between">
         <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">
           <BarChart3 size={13} className="text-[#8a8fa8] dark:text-dark-muted" />

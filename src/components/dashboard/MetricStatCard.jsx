@@ -12,11 +12,11 @@ export default function MetricStatCard({ icon: Icon, label, value, change, timeR
   return (
     <div 
       className="overflow-hidden border-l-[6px] rounded-[12px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card p-4 shadow-[0_1px_0_rgba(28,31,40,0.02)]"
-      style={{ borderLeftColor: '#1E293B' }}
+      style={{ borderLeftColor: BRAND_DARK }}
     >
-      <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#8a8fa8] dark:text-dark-muted">
+      <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#1a1d23] dark:text-dark-text">
         <span className="inline-flex items-center gap-1.5">
-          <Icon size={13} />
+          <Icon size={13} className="text-[#1a1d23] dark:text-dark-text" />
           {label}
         </span>
         <span

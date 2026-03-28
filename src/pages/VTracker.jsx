@@ -13,14 +13,15 @@ import {
 import { trackerStats, trackers } from '../utils/vtrackerData';
 import TrackerList from '../components/vtracker/TrackerList';
 
-const metricCard = 'overflow-hidden border-l-[6px] border-l-[#1E293B] rounded-[12px] border border-[#e8eaf2] bg-white p-4 shadow-[0_1px_0_rgba(28,31,40,0.02)] dark:border-dark-border dark:bg-dark-card';
+const metricCard = 'overflow-hidden border-l-[6px] rounded-[12px] border border-[#e8eaf2] bg-white p-4 shadow-sm dark:border-dark-border dark:bg-dark-card';
+const baseCard = 'overflow-hidden rounded-[12px] border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px]';
 
 export default function VTracker() {
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/40 bg-white/60 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.05)] backdrop-blur-md dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg text-white" style={{ backgroundColor: BRAND_DARK }}>
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg text-white shadow-sm" style={{ backgroundColor: '#1E293B' }}>
             <Target size={20} />
           </div>
           <div>
@@ -29,13 +30,13 @@ export default function VTracker() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border transition">
+          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition">
             <CalendarDays size={13} />Q1 2026
           </button>
-          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border transition">
+          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition">
             <SlidersHorizontal size={13} />Filter
           </button>
-          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border transition">
+          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition">
             <Download size={13} />Export
           </button>
         </div>
@@ -43,10 +44,10 @@ export default function VTracker() {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {trackerStats.map((stat) => (
-          <div key={stat.title} className={metricCard}>
-            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#8a8fa8] dark:text-dark-muted">
+          <div key={stat.title} className={metricCard} style={{ borderLeftColor: BRAND_DARK }}>
+            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#1a1d23] dark:text-dark-text">
               <span className="inline-flex items-center gap-1.5">
-                <stat.icon size={13} />
+                <stat.icon size={13} className="text-[#1a1d23] dark:text-dark-text" />
                 {stat.title}
               </span>
             </div>
@@ -73,7 +74,7 @@ export default function VTracker() {
         <TrackerList trackers={trackers} />
 
         <div className="space-y-4">
-          <div className={metricCard}>
+          <div className={baseCard} style={{ borderLeftColor: `${BRAND_DARK}33` }}>
             <div className="mb-3 flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">
               <CheckCircle2 size={13} style={{ color: BRAND_MID }} />
               Summary
@@ -99,7 +100,7 @@ export default function VTracker() {
             </div>
           </div>
 
-          <div className={metricCard}>
+          <div className={baseCard} style={{ borderLeftColor: `${BRAND_DARK}33` }}>
             <div className="mb-3 flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">
               <AlertCircle size={13} className="text-[#f39c12]" />
               Attention Needed

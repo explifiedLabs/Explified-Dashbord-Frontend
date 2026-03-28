@@ -16,7 +16,7 @@ export default function WeeklyActivityChart({ title = 'Weekly Visitors', increas
   const maxValue = Math.max(...days.map((d) => d.value));
 
   return (
-    <div className="rounded-[12px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card p-5 shadow-[0_1px_0_rgba(28,31,40,0.02)]">
+    <div className="rounded-[12px] border border-white/60 bg-white/40 p-5 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px]" style={{ borderLeftColor: `${BRAND_DARK}33` }}>
       <h3 className="mb-3 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">{title}</h3>
       <div className="mb-4 flex items-center gap-3">
         <span
