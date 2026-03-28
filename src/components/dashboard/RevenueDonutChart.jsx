@@ -1,0 +1,82 @@
+import React from 'react';
+import { BRAND_DARK, BRAND_MID, BRAND_TINT_3 } from '../../theme/brandColors';
+
+const sources = [
+  { label: 'Website', value: 374.82, stroke: 'url(#revenue-brand-grad)' },
+  { label: 'Mobile App', value: 241.6, stroke: BRAND_MID },
+  { label: 'Other', value: 213.42, color: '#e8eaf2' },
+];
+
+export default function RevenueDonutChart() {
+  const total = sources.reduce((sum, s) => sum + s.value, 0);
+  const circumference = 2 * Math.PI * 50;
+  let offset = 0;
+
+  return (
+    <div className="rounded-[12px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card p-5 shadow-[0_1px_0_rgba(28,31,40,0.02)]">
+      <div className="flex items-center gap-8">
+        <div className="relative flex-shrink-0">
+          <svg viewBox="0 0 140 140" width="160" height="160" className="block">
+            <defs>
+              <linearGradient id="revenue-brand-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor={BRAND_DARK} />
+                <stop offset="100%" stopColor={BRAND_TINT_3} />
+              </linearGradient>
+            </defs>
+
+            {sources.map((source, i) => {
+              const percent = source.value / total;
+              const dashArray = circumference * percent;
+              const currentOffset = offset;
+              offset -= dashArray;
+
+              const stroke =
+                i === 2 ? source.color : source.stroke;
+
+              return (
+                <circle
+                  key={source.label}
+                  cx="70"
+                  cy="70"
+                  r="50"
+                  fill="none"
+                  stroke={stroke}
+                  strokeWidth="22"
+                  strokeDasharray={`${dashArray} ${circumference - dashArray}`}
+                  strokeDashoffset={currentOffset}
+                  transform="rotate(-90,70,70)"
+                  className="transition-all duration-500"
+                />
+              );
+            })}
+            <circle cx="70" cy="70" r="36" className="fill-white dark:fill-dark-card" />
+          </svg>
+        </div>
+
+        <div className="flex-1 space-y-4">
+          {sources.map((source) => (
+            <div key={source.label} className="flex items-center gap-3">
+              <span
+                className="h-1 w-5 rounded-full"
+                style={{
+                  backgroundColor:
+                    source.label === 'Website'
+                      ? BRAND_DARK
+                      : source.label === 'Mobile App'
+                        ? BRAND_MID
+                        : '#e8eaf2',
+                }}
+              />
+              <div>
+                <p className="text-[11px] text-[#8a8fa8] dark:text-dark-muted">{source.label}</p>
+                <p className="text-[18px] font-bold text-[#1a1d23] dark:text-dark-text">
+                  ${source.value.toFixed(2)}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

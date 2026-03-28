@@ -1,0 +1,67 @@
+import React, { useState } from 'react';
+import { SlidersHorizontal, Download, Sparkles } from 'lucide-react';
+import { BRAND_DARK, BRAND_TINT_3, GRADIENT_HERO } from '../theme/brandColors';
+import ProductAnalytics from '../components/analytics/ProductAnalytics';
+import ExplifiedAnalytics from '../components/analytics/ExplifiedAnalytics';
+import GeographicStackedChart from '../components/dashboard/GeographicStackedChart';
+import SessionBreakdown from '../components/dashboard/SessionBreakdown';
+import TrafficSourcesChart from '../components/dashboard/TrafficSourcesChart';
+
+export default function Analytics() {
+  const [timeRange, setTimeRange] = useState('7D');
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/40 bg-white/60 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.05)] backdrop-blur-md dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg text-white" style={{ backgroundColor: BRAND_DARK }}>
+            <Sparkles size={20} />
+          </div>
+          <div>
+            <h1 className="text-[18px] font-bold text-[#1a1d23] dark:text-dark-text">Explified Analytics</h1>
+            <p className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">Product Performance</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="flex rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card p-0.5">
+            <button
+              onClick={() => setTimeRange('7D')}
+              className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
+                timeRange === '7D' ? 'text-white' : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
+              }`}
+              style={timeRange === '7D' ? { backgroundColor: BRAND_DARK } : {}}
+            >
+              7D
+            </button>
+            <button
+              onClick={() => setTimeRange('30D')}
+              className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
+                timeRange === '30D' ? 'text-white' : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
+              }`}
+              style={timeRange === '30D' ? { backgroundColor: BRAND_TINT_3 } : {}}
+            >
+              30D
+            </button>
+          </div>
+          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border transition">
+            <SlidersHorizontal size={13} />Filter
+          </button>
+          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border transition">
+            <Download size={13} />Export
+          </button>
+        </div>
+      </div>
+
+      <ProductAnalytics />
+      <ExplifiedAnalytics />
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <GeographicStackedChart />
+        <TrafficSourcesChart />
+      </div>
+      <div className="grid grid-cols-1">
+        <SessionBreakdown />
+      </div>
+    </div>
+  );
+}

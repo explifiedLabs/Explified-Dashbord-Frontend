@@ -1,0 +1,188 @@
+import React, { useState } from 'react';
+import {
+  SlidersHorizontal,
+  Download,
+  Play,
+  Eye,
+  ThumbsUp,
+  MessageSquare,
+  Users,
+  TrendingUp,
+  Clock,
+  Video,
+} from 'lucide-react';
+import {
+  BRAND_DARK,
+  BRAND_TINT_3,
+  DELTA_NEGATIVE,
+  DELTA_NEGATIVE_BG,
+  DELTA_POSITIVE,
+  DELTA_POSITIVE_BG,
+} from '../theme/brandColors';
+import { YT_GRADIENT, YT_RED, YT_RED_DARK, YT_RED_DEEP, YT_RED_BORDER } from '../theme/sectionThemes';
+
+import { channelStats, recentVideos } from '../utils/youtubeData';
+import ViewsTrendChart from '../components/youtube/ViewsTrendChart';
+
+const metricCard =
+  'overflow-hidden border-l-[6px] rounded-[12px] border border-[#fde8e8] bg-white p-4 shadow-[0_1px_0_rgba(28,31,40,0.02)] dark:border-red-900/35 dark:bg-dark-card';
+
+export default function YouTube() {
+  const [timeRange, setTimeRange] = useState('7D');
+
+  return (
+    <div className="space-y-5">
+      <div className="rounded-xl border border-white/40 bg-white/60 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.05)] backdrop-blur-md dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <div
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white shadow-md ring-1 ring-black/5"
+              style={{ background: YT_GRADIENT }}
+              title="YouTube"
+            >
+              <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden>
+                <path
+                  fill="currentColor"
+                  d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-5.8 31 31 0 0 0-.5-5.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"
+                />
+              </svg>
+            </div>
+            <div>
+              <h1 className="text-[18px] font-bold tracking-tight text-[#1a1d23] dark:text-dark-text">YouTube Analytics</h1>
+              <p className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">Channel performance</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex rounded-[7px] border border-[#e8eaf2] bg-white p-0.5 dark:border-dark-border dark:bg-dark-card">
+              <button
+                type="button"
+                onClick={() => setTimeRange('7D')}
+                className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
+                  timeRange === '7D'
+                    ? 'text-white'
+                    : 'text-[#616a82] hover:bg-[#f7f8fc] dark:text-dark-muted dark:hover:bg-dark-border'
+                }`}
+                style={timeRange === '7D' ? { backgroundColor: BRAND_DARK } : {}}
+              >
+                7D
+              </button>
+              <button
+                type="button"
+                onClick={() => setTimeRange('30D')}
+                className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${
+                  timeRange === '30D'
+                    ? 'text-white'
+                    : 'text-[#616a82] hover:bg-[#f7f8fc] dark:text-dark-muted dark:hover:bg-dark-border'
+                }`}
+                style={timeRange === '30D' ? { backgroundColor: BRAND_TINT_3 } : {}}
+              >
+                30D
+              </button>
+            </div>
+            <button
+              type="button"
+              className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] bg-white px-3 py-1.5 text-xs font-medium text-[#616a82] transition hover:bg-[#f7f8fc] dark:border-dark-border dark:bg-dark-card dark:text-dark-muted dark:hover:bg-dark-border"
+            >
+              <SlidersHorizontal size={13} />
+              Filter
+            </button>
+            <button
+              type="button"
+              className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] bg-white px-3 py-1.5 text-xs font-medium text-[#616a82] transition hover:bg-[#f7f8fc] dark:border-dark-border dark:bg-dark-card dark:text-dark-muted dark:hover:bg-dark-border"
+            >
+              <Download size={13} />
+              Export
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {channelStats.map((stat) => (
+          <div
+            key={stat.title}
+            className={`${metricCard} border-[#fde8e8] dark:border-red-900/40`}
+            style={{ borderLeftColor: YT_RED }}
+          >
+            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#8a8fa8] dark:text-dark-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <stat.icon size={16} style={{ color: YT_RED }} />
+                {stat.title}
+              </span>
+            </div>
+            <div className="text-[28px] font-bold leading-none tracking-[-0.7px] text-[#1a1d23] dark:text-dark-text">
+              {stat.value}
+              <span
+                className={`ml-2 rounded-[5px] px-1.5 py-0.5 align-middle text-[11px] font-semibold ${
+                  stat.positive ? 'dark:bg-green-500/20 dark:text-green-300' : 'dark:bg-red-500/20 dark:text-red-300'
+                }`}
+                style={
+                  stat.positive
+                    ? { backgroundColor: DELTA_POSITIVE_BG, color: DELTA_POSITIVE }
+                    : { backgroundColor: DELTA_NEGATIVE_BG, color: DELTA_NEGATIVE }
+                }
+              >
+                {stat.change}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <div className={`${metricCard} border-[#fde8e8] dark:border-red-900/30`}>
+          <div className="mb-4 flex items-center justify-between">
+            <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">
+              <Video size={13} style={{ color: YT_RED }} />
+              Recent Videos
+            </div>
+            <button type="button" className="text-[11.5px] font-semibold" style={{ color: YT_RED_DARK }}>
+              View All
+            </button>
+          </div>
+
+          <div className="space-y-3">
+            {recentVideos.map((video, index) => (
+              <div
+                key={index}
+                className="flex items-center gap-3 rounded-lg border border-[#fde8e8] bg-[#fffafa] p-3 transition hover:border-[#f8b4b4] dark:border-red-900/35 dark:bg-dark-bg"
+              >
+                <div
+                  className="flex h-14 w-20 items-center justify-center rounded-md"
+                  style={{ background: YT_GRADIENT }}
+                >
+                  <Play size={20} className="text-white" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">{video.title}</h3>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#8a8fa8] dark:text-dark-muted">
+                    <span className="flex items-center gap-1">
+                      <Eye size={11} style={{ color: YT_RED }} />
+                      {video.views}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <ThumbsUp size={11} style={{ color: YT_RED }} />
+                      {video.likes}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <MessageSquare size={11} style={{ color: YT_RED }} />
+                      {video.comments}
+                    </span>
+                  </div>
+                </div>
+                <div
+                  className="rounded px-2 py-1 text-[10px] font-medium text-white"
+                  style={{ background: YT_GRADIENT }}
+                >
+                  {video.duration}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <ViewsTrendChart />
+      </div>
+    </div>
+  );
+}

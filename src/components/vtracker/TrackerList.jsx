@@ -1,0 +1,62 @@
+import React from 'react';
+import { BarChart3, TrendingUp, TrendingDown } from 'lucide-react';
+import { BRAND_MID, DELTA_NEGATIVE } from '../../theme/brandColors';
+import { getStatusColor, getProgressColor } from '../../utils/vtrackerData';
+
+const metricCard = 'rounded-[12px] border border-[#e8eaf2] dark:border-dark-border bg-white dark:bg-dark-card p-4 shadow-[0_1px_0_rgba(28,31,40,0.02)]';
+
+export default function TrackerList({ trackers }) {
+  return (
+    <div className={`${metricCard}`}>
+      <div className="mb-4 flex items-center justify-between">
+        <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">
+          <BarChart3 size={13} className="text-[#8a8fa8] dark:text-dark-muted" />
+          Active Trackers
+        </div>
+        <button type="button" className="text-[11.5px] font-semibold" style={{ color: BRAND_MID }}>
+          + Add Tracker
+        </button>
+      </div>
+
+      <div className="space-y-4">
+        {trackers.map((tracker, index) => {
+          const statusStyle = getStatusColor(tracker.status);
+          const isStyleObj = typeof statusStyle === 'object';
+          
+          return (
+            <div key={index} className="rounded-lg border border-[#e8eaf2] dark:border-dark-border p-4 transition hover:border-[#d0d5e3] dark:hover:border-dark-muted bg-white dark:bg-dark-bg">
+              <div className="mb-2 flex items-center justify-between">
+                <h3 className="text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">{tracker.name}</h3>
+                <div className="flex items-center gap-2">
+                  {tracker.trend === 'up' ? (
+                    <TrendingUp size={14} style={{ color: BRAND_MID }} />
+                  ) : (
+                    <TrendingDown size={14} style={{ color: DELTA_NEGATIVE }} />
+                  )}
+                  <span 
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${isStyleObj ? '' : statusStyle}`}
+                    style={isStyleObj ? statusStyle : {}}
+                  >
+                    {tracker.status}
+                  </span>
+                </div>
+              </div>
+              
+              <div className="mb-2 flex items-center justify-between text-[11px] text-[#8a8fa8] dark:text-dark-muted">
+                <span>Progress: {tracker.progress}%</span>
+                <span>Target: {tracker.target} | Current: {tracker.current}</span>
+              </div>
+              
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#f1f3f8] dark:bg-dark-border">
+                <div
+                  className="h-full rounded-full transition-all"
+                  style={{ width: `${tracker.progress}%`, backgroundColor: getProgressColor(tracker.progress) }}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
