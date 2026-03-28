@@ -58,6 +58,18 @@ export default function WeeklyActivityChart({ title = 'Weekly Visitors', increas
           );
         })}
       </div>
+      <div className="mt-8 border-t border-[#e8eaf2] pt-6 dark:border-dark-border">
+        <div className="grid grid-cols-2 gap-4">
+          <div className="rounded-lg bg-[#f8f9fc] p-3 dark:bg-dark-bg">
+            <p className="text-[10px] font-medium text-[#8a8fa8] dark:text-dark-muted uppercase tracking-wider">Avg. Visitors</p>
+            <p className="text-[16px] font-bold text-[#1a1d23] dark:text-dark-text">2,385</p>
+          </div>
+          <div className="rounded-lg bg-[#f8f9fc] p-3 dark:bg-dark-bg">
+            <p className="text-[10px] font-medium text-[#8a8fa8] dark:text-dark-muted uppercase tracking-wider">Peak Hour</p>
+            <p className="text-[16px] font-bold text-[#1a1d23] dark:text-dark-text">2:00 PM</p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

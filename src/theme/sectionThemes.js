@@ -14,17 +14,25 @@ export const YT_GRADIENT = `linear-gradient(135deg, ${YT_RED_DARK}, ${YT_RED})`;
 export const YT_GRADIENT_HERO = `linear-gradient(145deg, ${YT_RED_DEEP}, ${YT_RED})`;
 export const YT_CHART_FILL = `linear-gradient(180deg, ${YT_RED}55, ${YT_RED}00)`;
 
-// UserData Theme - Preserving original dark blue analytics style independently
-export const USERS_DARK = '#063E47';
-export const USERS_MID = '#55A0A9';
-export const USERS_LIGHT = '#55B1CA';
-export const USERS_TINT_1 = '#70AEB9';
-export const USERS_TINT_2 = '#6BB2BD';
-export const USERS_TINT_3 = '#65B2CB';
-export const USERS_TINT_4 = '#5BB1CA';
-export const USERS_DEEP = '#0d4a54';
+// UserData Theme - Vibrant Cyan identity
+export const USERS_DARK = '#0891B2';
+export const USERS_MID = '#06B6D4';
+export const USERS_LIGHT = '#22D3EE';
 export const USERS_GRADIENT_HERO = `linear-gradient(135deg, ${USERS_DARK}, ${USERS_MID})`;
-export const USERS_GRADIENT_BAR = `linear-gradient(to right, ${USERS_DARK}, ${USERS_TINT_3})`;
+
+// VTracker Theme - Deep Emerald identity & full green palette
+export const VTRACK_DARK = '#064E3B';
+export const VTRACK_MID = '#059669';
+export const VTRACK_LIGHT = '#10B981';
+export const VTRACK_SOFT = '#D1FAE5';
+export const VTRACK_GRADIENT_HERO = `linear-gradient(135deg, ${VTRACK_DARK}, ${VTRACK_MID})`;
+
+// Flagship Theme - Deep Indigo identity
+export const FLAG_DARK = '#3730A3';
+export const FLAG_MID = '#4338CA';
+export const FLAG_LIGHT = '#6366F1';
+export const FLAG_GRADIENT_HERO = `linear-gradient(135deg, ${FLAG_DARK}, ${FLAG_MID})`;
+
 /** Connected apps hub — ties to brand but readable as “wiring” neutral */
 export const INTEGRATION_ACCENT = BRAND_MID;
 export const INTEGRATION_ACCENT_SOFT = `${BRAND_TINT_3}33`;

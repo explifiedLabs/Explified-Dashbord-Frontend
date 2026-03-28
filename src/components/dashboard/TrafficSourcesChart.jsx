@@ -94,6 +94,32 @@ export default function TrafficSourcesChart() {
           ))}
         </div>
       </div>
+      <div className="mt-8 border-t border-[#e8eaf2] pt-6 dark:border-dark-border">
+        <div className="flex items-center justify-between mb-4">
+          <span className="text-[11px] font-bold text-[#1a1d23] dark:text-dark-text uppercase tracking-wider">Device Breakdown</span>
+          <span className="text-[10px] text-[#8a8fa8] dark:text-dark-muted">Across all channels</span>
+        </div>
+        <div className="space-y-4">
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-[11px]">
+              <span className="text-[#616a82] dark:text-dark-muted font-medium">Desktop</span>
+              <span className="text-[#1a1d23] dark:text-dark-text font-bold">58%</span>
+            </div>
+            <div className="h-1.5 w-full bg-[#f1f3f9] dark:bg-dark-bg rounded-full overflow-hidden">
+              <div className="h-full bg-[#1E293B] dark:bg-dark-border rounded-full" style={{ width: '58%' }} />
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <div className="flex justify-between text-[11px]">
+              <span className="text-[#616a82] dark:text-dark-muted font-medium">Mobile</span>
+              <span className="text-[#1a1d23] dark:text-dark-text font-bold">34%</span>
+            </div>
+            <div className="h-1.5 w-full bg-[#f1f3f9] dark:bg-dark-bg rounded-full overflow-hidden">
+              <div className="h-full bg-[#57B1CD] rounded-full" style={{ width: '34%' }} />
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

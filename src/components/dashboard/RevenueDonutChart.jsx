@@ -77,6 +77,26 @@ export default function RevenueDonutChart() {
           ))}
         </div>
       </div>
+      <div className="mt-8 border-t border-[#e8eaf2] pt-6 dark:border-dark-border">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-4">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">Direct Sales</span>
+            <span className="text-[13px] font-bold text-[#1a1d23] dark:text-dark-text">$542.40</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">Affiliate</span>
+            <span className="text-[13px] font-bold text-[#1a1d23] dark:text-dark-text">$128.20</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">Subscriptions</span>
+            <span className="text-[13px] font-bold text-[#1a1d23] dark:text-dark-text">$84.50</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">Other</span>
+            <span className="text-[13px] font-bold text-[#1a1d23] dark:text-dark-text">$52.12</span>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

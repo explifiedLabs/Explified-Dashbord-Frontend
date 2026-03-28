@@ -24,7 +24,7 @@ export default function UserData() {
     <div className="space-y-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-sm" style={{ backgroundColor: '#1E293B' }}>
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-sm" style={{ backgroundColor: USERS_DARK }}>
             <Users size={22} />
           </div>
           <div>
@@ -52,7 +52,7 @@ export default function UserData() {
           <button
             type="button"
             className="inline-flex items-center gap-1.5 rounded-[7px] px-3 py-1.5 text-xs font-medium text-white shadow-sm transition hover:opacity-90"
-            style={{ backgroundColor: '#1E293B' }}
+            style={{ backgroundColor: USERS_DARK }}
           >
             <UserPlus size={13} />
             Add User
@@ -116,10 +116,21 @@ export default function UserData() {
 
         <UsersTable users={users} />
 
-        <div className="flex items-center justify-between border-t border-[#e8eaf2] dark:border-dark-border px-5 py-3">
-          <p className="text-[11px] text-[#8a8fa8] dark:text-dark-muted">
-            Showing <span className="font-semibold text-[#1a1d23] dark:text-dark-text">1-{users.length}</span> of <span className="font-semibold text-[#1a1d23] dark:text-dark-text">{users.length}</span> users
-          </p>
+        <div className="flex items-center justify-between border-t border-[#e8eaf2] dark:border-dark-border px-5 py-4">
+          <div className="flex gap-4">
+            <div className="flex flex-col">
+              <span className="text-[10px] font-medium text-[#b0b5c9] dark:text-dark-muted uppercase">Admins</span>
+              <span className="text-[14px] font-bold text-[#1a1d23] dark:text-dark-text">3</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[10px] font-medium text-[#b0b5c9] dark:text-dark-muted uppercase">Creators</span>
+              <span className="text-[14px] font-bold text-[#1a1d23] dark:text-dark-text">12</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[10px] font-medium text-[#b0b5c9] dark:text-dark-muted uppercase">Active Now</span>
+              <span className="text-[14px] font-bold" style={{ color: USERS_DARK }}>8</span>
+            </div>
+          </div>
           <div className="flex items-center gap-1">
             <button className="rounded-md px-3 py-1.5 text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border transition">
               Previous
@@ -127,11 +138,8 @@ export default function UserData() {
             <button className="rounded-md px-3 py-1.5 text-[11px] font-medium text-white shadow-sm" style={{ backgroundColor: USERS_DARK }}>
               1
             </button>
-            <button className="rounded-md px-3 py-1.5 text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border transition">
-              2
-            </button>
-            <button className="rounded-md px-3 py-1.5 text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border transition">
-              Next
+            <button className="rounded-md px-3 py-1.5 text-[11px] font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 transition ml-2">
+              Deactivate All
             </button>
           </div>
         </div>

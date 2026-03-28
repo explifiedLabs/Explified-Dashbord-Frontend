@@ -9,6 +9,7 @@ import {
   DELTA_POSITIVE_BG,
   GRADIENT_HERO,
 } from '../theme/brandColors';
+import { VTRACK_DARK, VTRACK_MID, VTRACK_LIGHT, VTRACK_SOFT } from '../theme/sectionThemes';
 
 import { trackerStats, trackers } from '../utils/vtrackerData';
 import TrackerList from '../components/vtracker/TrackerList';
@@ -21,7 +22,7 @@ export default function VTracker() {
     <div className="space-y-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg text-white shadow-sm" style={{ backgroundColor: '#1E293B' }}>
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg text-white shadow-sm" style={{ backgroundColor: VTRACK_DARK }}>
             <Target size={20} />
           </div>
           <div>
@@ -44,7 +45,7 @@ export default function VTracker() {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {trackerStats.map((stat) => (
-          <div key={stat.title} className={metricCard} style={{ borderLeftColor: BRAND_DARK }}>
+          <div key={stat.title} className={metricCard} style={{ borderLeftColor: VTRACK_DARK }}>
             <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#1a1d23] dark:text-dark-text">
               <span className="inline-flex items-center gap-1.5">
                 <stat.icon size={13} className="text-[#1a1d23] dark:text-dark-text" />
@@ -74,44 +75,50 @@ export default function VTracker() {
         <TrackerList trackers={trackers} />
 
         <div className="space-y-4">
-          <div className={baseCard} style={{ borderLeftColor: `${BRAND_DARK}33` }}>
+          <div className={baseCard} style={{ borderLeftColor: `${VTRACK_DARK}33` }}>
             <div className="mb-3 flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">
-              <CheckCircle2 size={13} style={{ color: BRAND_MID }} />
+              <CheckCircle2 size={13} style={{ color: VTRACK_LIGHT }} />
               Summary
             </div>
             
             <div className="space-y-3">
-              <div className="flex items-center justify-between rounded-lg p-3" style={{ backgroundColor: `${BRAND_DARK}10` }}>
+              <div className="flex items-center justify-between rounded-lg p-3" style={{ backgroundColor: `${VTRACK_DARK}10` }}>
                 <span className="text-[12px] text-[#8a8fa8] dark:text-dark-muted">Exceeding Goals</span>
-                <span className="text-[14px] font-bold" style={{ color: BRAND_DARK }}>1</span>
+                <span className="text-[14px] font-bold" style={{ color: VTRACK_DARK }}>1</span>
               </div>
-              <div className="flex items-center justify-between rounded-lg p-3" style={{ backgroundColor: `${BRAND_MID}15` }}>
+              <div className="flex items-center justify-between rounded-lg p-3" style={{ backgroundColor: `${VTRACK_MID}15` }}>
                 <span className="text-[12px] text-[#8a8fa8] dark:text-dark-muted">On Track</span>
-                <span className="text-[14px] font-bold" style={{ color: BRAND_MID }}>3</span>
+                <span className="text-[14px] font-bold" style={{ color: VTRACK_MID }}>3</span>
               </div>
-              <div className="flex items-center justify-between rounded-lg bg-[#fffaf5] dark:bg-[#f39c12]/10 p-3">
+              <div className="flex items-center justify-between rounded-lg p-3" style={{ backgroundColor: '#f0fdf4', color: '#166534' }}>
                 <span className="text-[12px] text-[#8a8fa8] dark:text-dark-muted">At Risk</span>
-                <span className="text-[14px] font-bold text-[#f39c12]">1</span>
+                <span className="text-[14px] font-bold">1</span>
               </div>
-              <div className="flex items-center justify-between rounded-lg bg-[#fff8f8] dark:bg-[#ff7675]/10 p-3">
+              <div className="flex items-center justify-between rounded-lg p-3" style={{ backgroundColor: `${VTRACK_LIGHT}15`, color: VTRACK_LIGHT }}>
                 <span className="text-[12px] text-[#8a8fa8] dark:text-dark-muted">Behind</span>
-                <span className="text-[14px] font-bold text-[#ff7675]">1</span>
+                <span className="text-[14px] font-bold">1</span>
+              </div>
+            </div>
+            <div className="mt-4 border-t border-[#e8eaf2] pt-4 dark:border-dark-border">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="text-[#8a8fa8] dark:text-dark-muted font-medium">Network Latency</span>
+                <span className="font-bold text-[#064E3B]">24ms</span>
               </div>
             </div>
           </div>
 
-          <div className={baseCard} style={{ borderLeftColor: `${BRAND_DARK}33` }}>
+          <div className={baseCard} style={{ borderLeftColor: `${VTRACK_DARK}33` }}>
             <div className="mb-3 flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">
-              <AlertCircle size={13} className="text-[#f39c12]" />
+              <AlertCircle size={13} style={{ color: VTRACK_MID }} />
               Attention Needed
             </div>
             
             <div className="space-y-2">
-              <div className="rounded-lg border border-[#ffe0b3] dark:border-[#f39c12]/30 bg-[#fff8e6] dark:bg-[#f39c12]/10 p-3">
+              <div className="rounded-lg border border-[#d1fae5] dark:border-[#064e3b]/30 bg-[#f0fdf4] dark:bg-[#064e3b]/10 p-3">
                 <p className="text-[12px] font-medium text-[#1a1d23] dark:text-dark-text">User Acquisition</p>
                 <p className="text-[11px] text-[#8a8fa8] dark:text-dark-muted">38% behind target - needs review</p>
               </div>
-              <div className="rounded-lg border border-[#ffd4d4] dark:border-[#ff7675]/30 bg-[#fff0ef] dark:bg-[#ff7675]/10 p-3">
+              <div className="rounded-lg border border-[#ecfdf5] dark:border-[#10b981]/30 bg-[#f0fdf4] dark:bg-[#10b981]/10 p-3">
                 <p className="text-[12px] font-medium text-[#1a1d23] dark:text-dark-text">NPS Score</p>
                 <p className="text-[11px] text-[#8a8fa8] dark:text-dark-muted">30% below target threshold</p>
               </div>

@@ -107,6 +107,17 @@ export default function ExplifiedAnalytics() {
             <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ backgroundColor: BRAND_LIGHT }} />Page Views</span>
             <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#8a8fa8]" />Reach</span>
           </div>
+
+          <div className="mt-6 flex items-center justify-between border-t border-[#e8eaf2] pt-4 dark:border-dark-border">
+            <div className="flex flex-col">
+              <span className="text-[10px] font-medium text-[#8a8fa8] dark:text-dark-muted uppercase">Avg. Conversion</span>
+              <span className="text-[15px] font-bold text-[#1a1d23] dark:text-dark-text">3.8%</span>
+            </div>
+            <div className="flex flex-col items-end">
+              <span className="text-[10px] font-medium text-[#8a8fa8] dark:text-dark-muted uppercase">Peak Growth</span>
+              <span className="text-[15px] font-bold text-[#1a1d23] dark:text-dark-text">Thu, 12:00</span>
+            </div>
+          </div>
         </div>
 
         <div className={`${largeCard} flex flex-col`} style={{ borderLeftColor: `${BRAND_DARK}33` }}>
@@ -128,6 +139,16 @@ export default function ExplifiedAnalytics() {
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#e8eaf2] dark:bg-dark-border">
               <div className="h-full w-[60%] rounded-full" style={{ background: GRADIENT_BAR_SOFT }} />
+            </div>
+            <div className="mt-4 flex flex-col gap-2">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="text-[#8a8fa8] dark:text-dark-muted">New Users</span>
+                <span className="font-semibold text-[#1a1d23] dark:text-dark-text">45%</span>
+              </div>
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="text-[#8a8fa8] dark:text-dark-muted">Returning</span>
+                <span className="font-semibold text-[#1a1d23] dark:text-dark-text">55%</span>
+              </div>
             </div>
           </div>
         </div>

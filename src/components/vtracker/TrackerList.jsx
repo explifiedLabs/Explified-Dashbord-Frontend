@@ -1,19 +1,20 @@
 import React from 'react';
 import { BarChart3, TrendingUp, TrendingDown } from 'lucide-react';
-import { BRAND_DARK, BRAND_MID, DELTA_NEGATIVE } from '../../theme/brandColors';
+import { BRAND_DARK, DELTA_NEGATIVE } from '../../theme/brandColors';
+import { VTRACK_DARK, VTRACK_MID } from '../../theme/sectionThemes';
 import { getStatusColor, getProgressColor } from '../../utils/vtrackerData';
 
 const metricCard = 'rounded-[12px] border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px]';
 
 export default function TrackerList({ trackers }) {
   return (
-    <div className={`${metricCard}`} style={{ borderLeftColor: `${BRAND_DARK}33` }}>
+    <div className={`${metricCard}`} style={{ borderLeftColor: `${VTRACK_DARK}33` }}>
       <div className="mb-4 flex items-center justify-between">
         <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">
           <BarChart3 size={13} className="text-[#8a8fa8] dark:text-dark-muted" />
           Active Trackers
         </div>
-        <button type="button" className="text-[11.5px] font-semibold" style={{ color: BRAND_MID }}>
+        <button type="button" className="text-[11.5px] font-semibold" style={{ color: VTRACK_MID }}>
           + Add Tracker
         </button>
       </div>
@@ -29,7 +30,7 @@ export default function TrackerList({ trackers }) {
                 <h3 className="text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">{tracker.name}</h3>
                 <div className="flex items-center gap-2">
                   {tracker.trend === 'up' ? (
-                    <TrendingUp size={14} style={{ color: BRAND_MID }} />
+                    <TrendingUp size={14} style={{ color: VTRACK_MID }} />
                   ) : (
                     <TrendingDown size={14} style={{ color: DELTA_NEGATIVE }} />
                   )}

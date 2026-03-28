@@ -1,10 +1,6 @@
 import { Users, UserPlus, UserCheck, TrendingUp } from 'lucide-react';
-import {
-  BRAND_DARK,
-  BRAND_MID,
-  BRAND_LIGHT,
-  GRADIENT_BAR,
-} from '../theme/brandColors';
+import { USERS_DARK, USERS_MID, USERS_LIGHT } from '../theme/sectionThemes';
+import { GRADIENT_BAR } from '../theme/brandColors';
 
 export const userStats = [
   { title: 'Total Users', value: '12,847', change: '+12.5%', icon: Users, positive: true },
@@ -25,9 +21,9 @@ export const users = [
 export const getSubBadgeStyle = (sub) => {
   switch (sub) {
     case 'Enterprise':
-      return { backgroundColor: `${BRAND_DARK}18`, color: BRAND_DARK };
+      return { backgroundColor: `${USERS_DARK}18`, color: USERS_DARK };
     case 'Pro':
-      return { backgroundColor: `${BRAND_MID}22`, color: BRAND_MID };
+      return { backgroundColor: `${USERS_MID}22`, color: USERS_MID };
     default:
       return { backgroundColor: '#8a8fa820', color: '#8a8fa8' };
   }
@@ -35,12 +31,12 @@ export const getSubBadgeStyle = (sub) => {
 
 export const getStatusStyle = (status) => {
   return status === 'Active'
-    ? { backgroundColor: `${BRAND_MID}18`, color: BRAND_DARK }
+    ? { backgroundColor: `${USERS_MID}18`, color: USERS_DARK }
     : { backgroundColor: '#ff767520', color: '#dc2626' };
 };
 
 export const getUsageColor = (usage) => {
-  if (usage >= 80) return GRADIENT_BAR;
-  if (usage >= 50) return `linear-gradient(to right, ${BRAND_MID}, ${BRAND_LIGHT})`;
-  return BRAND_LIGHT;
+  if (usage >= 80) return `linear-gradient(to right, ${USERS_DARK}, ${USERS_MID})`;
+  if (usage >= 50) return `linear-gradient(to right, ${USERS_MID}, ${USERS_LIGHT})`;
+  return USERS_LIGHT;
 };

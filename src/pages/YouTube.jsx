@@ -183,6 +183,22 @@ export default function YouTube() {
               </div>
             ))}
           </div>
+          <div className="mt-6 flex items-center justify-around border-t border-[#fde8e8] pt-5 dark:border-red-900/10">
+            <div className="text-center">
+              <p className="text-[10px] uppercase tracking-wider text-[#8a8fa8] dark:text-dark-muted">Watch Time</p>
+              <p className="text-[15px] font-bold text-[#1a1d23] dark:text-dark-text">4.2k</p>
+            </div>
+            <div className="h-8 w-px bg-[#fde8e8] dark:bg-red-900/10" />
+            <div className="text-center">
+              <p className="text-[10px] uppercase tracking-wider text-[#8a8fa8] dark:text-dark-muted">Avg. Views</p>
+              <p className="text-[15px] font-bold text-[#1a1d23] dark:text-dark-text">15.8k</p>
+            </div>
+            <div className="h-8 w-px bg-[#fde8e8] dark:bg-red-900/10" />
+            <div className="text-center">
+              <p className="text-[10px] uppercase tracking-wider text-[#8a8fa8] dark:text-dark-muted">Retention</p>
+              <p className="text-[15px] font-bold text-[#1a1d23] dark:text-dark-text">64%</p>
+            </div>
+          </div>
         </div>
 
         <ViewsTrendChart />
