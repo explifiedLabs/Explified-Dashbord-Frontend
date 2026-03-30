@@ -25,8 +25,8 @@ export default {
           pink: '#fd79a8',
         },
         dark: {
-          bg: '#0f1117',
-          card: '#1a1d27',
+          bg: '#000000',
+          card: '#000000',
           border: '#2d3142',
           text: '#e4e6eb',
           muted: '#8b8fa3',
