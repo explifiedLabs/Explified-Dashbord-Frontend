@@ -143,7 +143,7 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
+      <div className="sticky top-3 z-20 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
         <div className="flex items-center gap-3">
           <img src="/logo.png" alt="Explified" className="h-10 w-10 shrink-0 rounded-xl object-contain shadow-sm" />
           <div>
@@ -167,7 +167,7 @@ export default function Dashboard() {
               </button>
             ))}
           </div>
-          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 px-3 py-1.5 text-xs font-medium text-[#616a82] transition hover:bg-white dark:border-dark-border dark:bg-dark-card dark:text-dark-muted dark:hover:bg-dark-border backdrop-blur-md">
+          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 px-3 py-1.5 text-xs font-medium text-[#616a82] transition hover:bg-white dark:bg-dark-card dark:text-dark-muted dark:hover:bg-dark-border backdrop-blur-md">
             <SlidersHorizontal size={13} />
             Filter
           </button>

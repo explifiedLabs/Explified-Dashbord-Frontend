@@ -148,7 +148,7 @@ export default function Analytics() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
+      <div className="sticky top-3 z-20 rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#064E3B] text-white shadow-sm"><Sparkles size={20} /></div>
@@ -200,7 +200,14 @@ export default function Analytics() {
           <div className="h-[300px] w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%" minWidth={320} minHeight={240}>
               <PieChart>
-                <Pie data={countries} dataKey="value" nameKey="name" innerRadius={52} outerRadius={90} paddingAngle={2}>
+                <Pie
+                  data={countries}
+                  dataKey="value"
+                  nameKey="name"
+                  innerRadius={52}
+                  outerRadius={90}
+                  paddingAngle={2}
+                >
                   {countries.map((c, i) => <Cell key={c.name} fill={chartColors[i % chartColors.length]} />)}
                 </Pie>
                 <Tooltip formatter={(v, _n, p) => [formatNumber(v), p?.payload?.name || 'Country']} />
