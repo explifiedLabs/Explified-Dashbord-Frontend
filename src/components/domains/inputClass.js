@@ -1,0 +1,2 @@
+export const inputClass =
+  'mt-1 w-full rounded-md border border-[#e8eaf2] bg-white px-3 py-2 text-sm text-[#1a1d23] outline-none focus:border-[#4338CA] dark:border-dark-border dark:bg-dark-card dark:text-dark-text dark:focus:border-[#6366F1]'

@@ -16,7 +16,7 @@ const menuItems = [
   { name: 'Dashboard', path: '/dashboard', icon: LayoutGrid },
   { name: 'Analytics', path: '/analytics', icon: BarChart3 },
   { name: 'YouTube', path: '/youtube', icon: Play },
-  { name: 'Flagship', path: '/flagship', icon: Star },
+  { name: 'Domains', path: '/domains', icon: Star },
   { name: 'User Data', path: '/users', icon: Users },
   { name: 'V Tracker', path: '/v-tracker', icon: Activity },
 ];

@@ -5,7 +5,7 @@ import DashboardLayout from './layouts/DashboardLayout';
 import Dashboard from './pages/Dashboard';
 import Analytics from './pages/Analytics';
 import YouTube from './pages/YouTube';
-import Flagship from './pages/Flagship';
+import Domains from './pages/Domains';
 import UserData from './pages/UserData';
 import VTracker from './pages/VTracker';
 import './index.css';
@@ -20,7 +20,7 @@ function App() {
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="analytics" element={<Analytics />} />
             <Route path="youtube" element={<YouTube />} />
-            <Route path="flagship" element={<Flagship />} />
+            <Route path="domains" element={<Domains />} />
             <Route path="users" element={<UserData />} />
             <Route path="v-tracker" element={<VTracker />} />
           </Route>
