@@ -29,7 +29,7 @@ export default function ExplifiedAnalytics() {
             <span className="text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">New Users</span>
             <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#e8eaf2] dark:border-dark-border text-[9px] text-[#b0b5c9] dark:text-dark-muted">i</span>
           </div>
-          <div className="mb-3 text-[36px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text">0</div>
+          <div className="mb-3 text-[32px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text sm:text-[36px]">0</div>
           <div className="mb-2 flex items-center gap-2 text-[11px]">
             <span
               className="rounded px-1.5 py-0.5 font-semibold dark:bg-green-500/20 dark:text-green-300"
@@ -50,7 +50,7 @@ export default function ExplifiedAnalytics() {
             <span className="text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">Login Success</span>
             <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#e8eaf2] dark:border-dark-border text-[9px] text-[#b0b5c9] dark:text-dark-muted">i</span>
           </div>
-          <div className="mb-3 text-[36px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text">0</div>
+          <div className="mb-3 text-[32px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text sm:text-[36px]">0</div>
           <div className="mb-2 flex items-center gap-2 text-[11px]">
             <span
               className="rounded px-1.5 py-0.5 font-semibold dark:bg-green-500/20 dark:text-green-300"
@@ -101,19 +101,19 @@ export default function ExplifiedAnalytics() {
             <text x="540" y="168" textAnchor="middle" className="fill-[#8a8fa8] dark:fill-dark-muted" fontSize="10">Sun</text>
           </svg>
 
-          <div className="mt-2 flex items-center justify-center gap-4 text-[11px] text-[#8a8fa8] dark:text-dark-muted">
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#8a8fa8] dark:text-dark-muted sm:gap-4">
             <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ backgroundColor: BRAND_DARK }} />Conversions</span>
             <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ backgroundColor: BRAND_MID }} />New Users</span>
             <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ backgroundColor: BRAND_LIGHT }} />Page Views</span>
             <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#8a8fa8]" />Reach</span>
           </div>
 
-          <div className="mt-6 flex items-center justify-between border-t border-[#e8eaf2] pt-4 dark:border-dark-border">
+          <div className="mt-6 flex flex-col gap-3 border-t border-[#e8eaf2] pt-4 dark:border-dark-border sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col">
               <span className="text-[10px] font-medium text-[#8a8fa8] dark:text-dark-muted uppercase">Avg. Conversion</span>
               <span className="text-[15px] font-bold text-[#1a1d23] dark:text-dark-text">3.8%</span>
             </div>
-            <div className="flex flex-col items-end">
+            <div className="flex flex-col sm:items-end">
               <span className="text-[10px] font-medium text-[#8a8fa8] dark:text-dark-muted uppercase">Peak Growth</span>
               <span className="text-[15px] font-bold text-[#1a1d23] dark:text-dark-text">Thu, 12:00</span>
             </div>
@@ -126,7 +126,7 @@ export default function ExplifiedAnalytics() {
             <span className="text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">Active Users</span>
             <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#e8eaf2] dark:border-dark-border text-[9px] text-[#b0b5c9] dark:text-dark-muted">i</span>
           </div>
-          <div className="mt-3 text-[48px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text">0</div>
+          <div className="mt-3 text-[40px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text sm:text-[48px]">0</div>
           <div className="mt-auto pt-4">
             <div className="mb-2 flex items-center gap-2 text-[11px]">
               <span
@@ -161,7 +161,7 @@ export default function ExplifiedAnalytics() {
             <span className="text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">Page Views</span>
             <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#e8eaf2] dark:border-dark-border text-[9px] text-[#b0b5c9] dark:text-dark-muted">i</span>
           </div>
-          <div className="mb-3 text-[36px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text">0</div>
+          <div className="mb-3 text-[32px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text sm:text-[36px]">0</div>
           <div className="mb-2 flex items-center gap-2 text-[11px]">
             <span
               className="rounded px-1.5 py-0.5 font-semibold dark:bg-green-500/20 dark:text-green-300"
@@ -182,7 +182,7 @@ export default function ExplifiedAnalytics() {
             <span className="text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">Total Reach</span>
             <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#e8eaf2] dark:border-dark-border text-[9px] text-[#b0b5c9] dark:text-dark-muted">i</span>
           </div>
-          <div className="mb-3 text-[36px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text">0</div>
+          <div className="mb-3 text-[32px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text sm:text-[36px]">0</div>
           <div className="mb-2 flex items-center gap-2 text-[11px]">
             <span
               className="rounded px-1.5 py-0.5 font-semibold dark:bg-green-500/20 dark:text-green-300"
@@ -203,7 +203,7 @@ export default function ExplifiedAnalytics() {
             <span className="text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">Sessions</span>
             <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#e8eaf2] dark:border-dark-border text-[9px] text-[#b0b5c9] dark:text-dark-muted">i</span>
           </div>
-          <div className="mb-3 text-[36px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text">0</div>
+          <div className="mb-3 text-[32px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text sm:text-[36px]">0</div>
           <div className="mb-2 flex items-center gap-2 text-[11px]">
             <span
               className="rounded px-1.5 py-0.5 font-semibold dark:bg-green-500/20 dark:text-green-300"

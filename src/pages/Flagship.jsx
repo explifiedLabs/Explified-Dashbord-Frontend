@@ -18,7 +18,7 @@ export default function Flagship() {
             <p className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">Data up to date</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
           <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition">
             <SlidersHorizontal size={13} />Filter
           </button>
@@ -28,8 +28,8 @@ export default function Flagship() {
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-[12px] border border-white/60 bg-white/40 p-5 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px]" style={{ borderLeftColor: `${FLAG_DARK}33` }}>
-        <table className="w-full border-collapse">
+      <div className="overflow-x-auto rounded-[12px] border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px] sm:p-5" style={{ borderLeftColor: `${FLAG_DARK}33` }}>
+        <table className="w-full min-w-[520px] border-collapse">
           <thead>
             <tr className="border-b border-[#e8eaf2] dark:border-dark-border">
               <th className="py-2 text-left text-xs font-semibold text-[#b0b5c9] dark:text-dark-muted">PRODUCT</th>
@@ -51,8 +51,8 @@ export default function Flagship() {
             ))}
           </tbody>
         </table>
-        <div className="mt-4 flex items-center justify-between border-t border-[#e8eaf2] pt-4 dark:border-dark-border">
-          <div className="flex gap-6">
+        <div className="mt-4 flex flex-col gap-4 border-t border-[#e8eaf2] pt-4 dark:border-dark-border sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-4 sm:gap-6">
             <div className="flex flex-col">
               <span className="text-[10px] font-medium text-[#c0c5d9] dark:text-dark-muted uppercase">Global Reach</span>
               <span className="text-[14px] font-bold text-[#1a1d23] dark:text-dark-text">1.2M+</span>

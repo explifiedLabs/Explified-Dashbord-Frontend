@@ -22,8 +22,8 @@ export default function Analytics() {
             <p className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">Product Performance</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="flex rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card p-0.5">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
+          <div className="flex flex-wrap rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 p-0.5 backdrop-blur-md dark:bg-dark-card">
             <button
               onClick={() => setTimeRange('7 D')}
               className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${

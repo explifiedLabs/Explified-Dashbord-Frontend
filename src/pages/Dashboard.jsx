@@ -30,8 +30,8 @@ export default function Dashboard() {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="flex rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card p-0.5">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
+          <div className="flex flex-wrap rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 p-0.5 backdrop-blur-md dark:bg-dark-card">
             <button
               onClick={() => setTimeRange('7 D')}
               className={`rounded-[5px] px-4 py-1.5 text-xs font-semibold transition ${timeRange === '7 D' ? 'text-white bg-[#1E293B]' : 'text-[#616a82] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border'
@@ -54,10 +54,10 @@ export default function Dashboard() {
               30 D
             </button>
           </div>
-          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition">
+          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 px-3 py-1.5 text-xs font-medium text-[#616a82] transition hover:bg-white dark:border-dark-border dark:bg-dark-card dark:text-dark-muted dark:hover:bg-dark-border backdrop-blur-md">
             <SlidersHorizontal size={13} />Filter
           </button>
-          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition">
+          <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 px-3 py-1.5 text-xs font-medium text-[#616a82] transition hover:bg-white dark:bg-dark-card dark:text-dark-muted dark:hover:bg-dark-border backdrop-blur-md">
             <Download size={13} />Export
           </button>
         </div>

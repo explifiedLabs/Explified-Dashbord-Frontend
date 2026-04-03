@@ -13,10 +13,10 @@ export default function RevenueDonutChart() {
   let offset = 0;
 
   return (
-    <div className="rounded-[12px] border border-white/60 bg-white/40 p-5 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px]" style={{ borderLeftColor: `${BRAND_DARK}33` }}>
-      <div className="flex items-center gap-8">
+    <div className="rounded-[12px] border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px] sm:p-5" style={{ borderLeftColor: `${BRAND_DARK}33` }}>
+      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
         <div className="relative flex-shrink-0">
-          <svg viewBox="0 0 140 140" width="160" height="160" className="block">
+          <svg viewBox="0 0 140 140" width="160" height="160" className="block max-w-full">
             <defs>
               <linearGradient id="revenue-brand-grad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor={BRAND_DARK} />
@@ -77,8 +77,8 @@ export default function RevenueDonutChart() {
           ))}
         </div>
       </div>
-      <div className="mt-8 border-t border-[#e8eaf2] pt-6 dark:border-dark-border">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-4">
+      <div className="mt-6 border-t border-[#e8eaf2] pt-5 dark:border-dark-border sm:mt-8 sm:pt-6">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-4">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">Direct Sales</span>
             <span className="text-[13px] font-bold text-[#1a1d23] dark:text-dark-text">$542.40</span>

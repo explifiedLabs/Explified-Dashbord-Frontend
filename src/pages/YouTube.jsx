@@ -32,7 +32,7 @@ export default function YouTube() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
+      <div className="flex flex-col gap-4 rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex items-center gap-3">
           <div
             className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white shadow-md ring-1 ring-black/5"
@@ -51,8 +51,8 @@ export default function YouTube() {
             <p className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">Channel performance</p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card p-0.5">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
+          <div className="flex flex-wrap rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 p-0.5 backdrop-blur-md dark:bg-dark-card">
             <button
               type="button"
               onClick={() => setTimeRange('7 D')}
@@ -134,7 +134,7 @@ export default function YouTube() {
       </div>
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="rounded-[12px] border border-white/60 bg-white/40 p-5 shadow-[0_8px_32px_0_rgba(255,100,100,0.04)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px]" style={{ borderLeftColor: `${YT_RED}33` }}>
+        <div className="rounded-[12px] border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(255,100,100,0.04)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px] sm:p-5" style={{ borderLeftColor: `${YT_RED}33` }}>
           <div className="mb-4 flex items-center justify-between">
             <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">
               <Video size={13} style={{ color: YT_RED }} />
@@ -183,17 +183,15 @@ export default function YouTube() {
               </div>
             ))}
           </div>
-          <div className="mt-6 flex items-center justify-around border-t border-[#fde8e8] pt-5 dark:border-red-900/10">
+          <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#fde8e8] pt-5 dark:border-red-900/10 sm:grid-cols-3">
             <div className="text-center">
               <p className="text-[10px] uppercase tracking-wider text-[#8a8fa8] dark:text-dark-muted">Watch Time</p>
               <p className="text-[15px] font-bold text-[#1a1d23] dark:text-dark-text">4.2k</p>
             </div>
-            <div className="h-8 w-px bg-[#fde8e8] dark:bg-red-900/10" />
             <div className="text-center">
               <p className="text-[10px] uppercase tracking-wider text-[#8a8fa8] dark:text-dark-muted">Avg. Views</p>
               <p className="text-[15px] font-bold text-[#1a1d23] dark:text-dark-text">15.8k</p>
             </div>
-            <div className="h-8 w-px bg-[#fde8e8] dark:bg-red-900/10" />
             <div className="text-center">
               <p className="text-[10px] uppercase tracking-wider text-[#8a8fa8] dark:text-dark-muted">Retention</p>
               <p className="text-[15px] font-bold text-[#1a1d23] dark:text-dark-text">64%</p>

@@ -26,7 +26,7 @@ export default function TrackerList({ trackers }) {
           
           return (
             <div key={index} className="rounded-lg border border-[#e8eaf2] dark:border-dark-border p-4 transition hover:border-[#d0d5e3] dark:hover:border-dark-muted bg-white dark:bg-dark-bg">
-              <div className="mb-2 flex items-center justify-between">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">{tracker.name}</h3>
                 <div className="flex items-center gap-2">
                   {tracker.trend === 'up' ? (
@@ -43,7 +43,7 @@ export default function TrackerList({ trackers }) {
                 </div>
               </div>
               
-              <div className="mb-2 flex items-center justify-between text-[11px] text-[#8a8fa8] dark:text-dark-muted">
+              <div className="mb-2 flex flex-col gap-1 text-[11px] text-[#8a8fa8] dark:text-dark-muted sm:flex-row sm:items-center sm:justify-between">
                 <span>Progress: {tracker.progress}%</span>
                 <span>Target: {tracker.target} | Current: {tracker.current}</span>
               </div>

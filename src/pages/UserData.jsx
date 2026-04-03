@@ -22,7 +22,7 @@ export default function UserData() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:p-5">
+      <div className="flex flex-col gap-4 rounded-xl border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-sm" style={{ backgroundColor: USERS_DARK }}>
             <Users size={22} />
@@ -89,7 +89,7 @@ export default function UserData() {
       </div>
 
       <div className={`${baseCard} !p-0 overflow-hidden`} style={{ borderLeftColor: `${USERS_DARK}33` }}>
-        <div className="flex flex-col gap-3 border-b border-[#e8eaf2] bg-[#f8f9fc] px-5 py-4 dark:border-dark-border dark:bg-dark-bg sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-[#e8eaf2] bg-[#f8f9fc] px-4 py-4 dark:border-dark-border dark:bg-dark-bg sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div className="flex items-center gap-2">
             <Users size={14} style={{ color: USERS_DARK }} />
             <h3 className="text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">All users</h3>
@@ -100,15 +100,15 @@ export default function UserData() {
               {users.length}
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-2 rounded-lg border border-[#e8eaf2] bg-white px-3 py-1.5 dark:border-dark-border dark:bg-dark-card">
+          <div className="flex w-full items-center gap-2 sm:w-auto">
+            <div className="flex w-full items-center gap-2 rounded-lg border border-[#e8eaf2] bg-white px-3 py-1.5 dark:border-dark-border dark:bg-dark-card sm:w-auto">
               <Search size={13} style={{ color: USERS_MID }} />
               <input
                 type="text"
                 placeholder="Search users..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-[min(100%,220px)] border-none bg-transparent text-[12px] text-[#1a1d23] outline-none placeholder:text-[#b0b5c9] dark:bg-transparent dark:text-dark-text dark:placeholder:text-dark-muted sm:w-[200px]"
+                className="w-full border-none bg-transparent text-[12px] text-[#1a1d23] outline-none placeholder:text-[#b0b5c9] dark:bg-transparent dark:text-dark-text dark:placeholder:text-dark-muted sm:w-[200px]"
               />
             </div>
           </div>
@@ -116,8 +116,8 @@ export default function UserData() {
 
         <UsersTable users={users} />
 
-        <div className="flex items-center justify-between border-t border-[#e8eaf2] dark:border-dark-border px-5 py-4">
-          <div className="flex gap-4">
+        <div className="flex flex-col gap-4 border-t border-[#e8eaf2] px-4 py-4 dark:border-dark-border sm:flex-row sm:items-center sm:justify-between sm:px-5">
+          <div className="flex flex-wrap gap-4">
             <div className="flex flex-col">
               <span className="text-[10px] font-medium text-[#b0b5c9] dark:text-dark-muted uppercase">Admins</span>
               <span className="text-[14px] font-bold text-[#1a1d23] dark:text-dark-text">3</span>
@@ -131,7 +131,7 @@ export default function UserData() {
               <span className="text-[14px] font-bold" style={{ color: USERS_DARK }}>8</span>
             </div>
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex flex-wrap items-center gap-1">
             <button className="rounded-md px-3 py-1.5 text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted hover:bg-[#f7f8fc] dark:hover:bg-dark-border transition">
               Previous
             </button>

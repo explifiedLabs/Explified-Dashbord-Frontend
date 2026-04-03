@@ -30,7 +30,7 @@ export default function VTracker() {
             <p className="text-[11px] font-medium text-[#8a8fa8] dark:text-dark-muted">Track goals and KPIs</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
           <button type="button" className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#e8eaf2] dark:border-dark-border bg-white/50 backdrop-blur-md dark:bg-dark-card px-3 py-1.5 text-xs font-medium text-[#616a82] dark:text-dark-muted hover:bg-white dark:hover:bg-dark-border transition">
             <CalendarDays size={13} />Q1 2026
           </button>

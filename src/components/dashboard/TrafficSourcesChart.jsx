@@ -11,7 +11,7 @@ const trafficSources = [
 
 export default function TrafficSourcesChart() {
   return (
-    <div className="flex flex-col rounded-[12px] border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px]" style={{ borderLeftColor: `${BRAND_DARK}33` }}>
+    <div className="flex flex-col rounded-[12px] border border-white/60 bg-white/40 p-4 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-xl dark:border-white/10 dark:bg-dark-card/60 border-l-[6px] sm:p-5" style={{ borderLeftColor: `${BRAND_DARK}33` }}>
       <div className="mb-3 flex items-center justify-between">
         <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1d23] dark:text-dark-text">
           <Globe size={13} className="text-[#8a8fa8] dark:text-dark-muted" />
@@ -22,9 +22,9 @@ export default function TrafficSourcesChart() {
         </select>
       </div>
 
-      <div className="flex items-center gap-6">
+      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
         <div className="flex-shrink-0">
-          <svg viewBox="0 0 140 140" width="140" height="140" className="block">
+          <svg viewBox="0 0 140 140" width="140" height="140" className="block max-w-full">
             <defs>
               <linearGradient id="donut-traffic-hero" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor={BRAND_DARK} />

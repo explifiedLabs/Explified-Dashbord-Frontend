@@ -18,7 +18,7 @@ export default function ProductAnalytics() {
             <Users size={14} className="text-[#1a1d23] dark:text-dark-text" />
             Total Active Users
           </div>
-          <div className="text-[40px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text">0</div>
+          <div className="text-[34px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text sm:text-[40px]">0</div>
         </div>
 
         <div
@@ -29,7 +29,7 @@ export default function ProductAnalytics() {
             <TrendingUp size={14} className="text-[#1a1d23] dark:text-dark-text" />
             Growth (Installs/New)
           </div>
-          <div className="text-[40px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text">0</div>
+          <div className="text-[34px] font-bold leading-none tracking-[-1px] text-[#1a1d23] dark:text-dark-text sm:text-[40px]">0</div>
         </div>
       </div>
     </div>
