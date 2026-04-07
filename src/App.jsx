@@ -8,6 +8,7 @@ import YouTube from './pages/YouTube';
 import Domains from './pages/Domains';
 import UserData from './pages/UserData';
 import VTracker from './pages/VTracker';
+import LoginPage from './pages/LoginPage';
 import './index.css';
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
     <ThemeProvider>
       <Router>
         <Routes>
+          <Route path="/login" element={<LoginPage />} />
           <Route path="/" element={<DashboardLayout />}>
             <Route index element={<Navigate to="/dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />

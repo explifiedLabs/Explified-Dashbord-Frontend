@@ -14,6 +14,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { io } from 'socket.io-client'
 import { MetricStatCard } from '../components/dashboard'
 import {
   getTrackingBreakdown,
@@ -85,6 +86,38 @@ export default function Dashboard() {
       ignore = true
     }
   }, [timeRange])
+
+  // Listen to instantaneous real-time socket events
+  useEffect(() => {
+    let ignore = false
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
+
+    const socket = io(apiBaseUrl, {
+      transports: ["websocket", "polling"],
+      withCredentials: true,
+      extraHeaders: {
+        "ngrok-skip-browser-warning": "true",
+      },
+    })
+
+    socket.on("tracking:realtime:global", (payload) => {
+      if (!ignore) setRealtime(payload || null)
+    })
+
+    // Also fetch initial state once
+    const fetchInitial = async () => {
+      try {
+        const data = await getTrackingRealtime()
+        if (!ignore) setRealtime(data || null)
+      } catch { /* ignore */ }
+    }
+    fetchInitial()
+
+    return () => {
+      ignore = true
+      socket.disconnect()
+    }
+  }, [])
 
   const metricCards = useMemo(() => {
     const data = cumulative || {}

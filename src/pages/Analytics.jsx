@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Activity, Download, Eye, Globe, LogIn, SlidersHorizontal, Sparkles, UserPlus, Users } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { io } from 'socket.io-client'
 import { MetricStatCard } from '../components/dashboard'
 import { getTrackingChart, getTrackingCumulative, getTrackingInsights, getTrackingRealtime } from '../services/api/trackingAnalyticsApi'
 import { getTrackingDomains } from '../services/api/trackingDomainsApi'
@@ -115,6 +116,42 @@ export default function Analytics() {
       ignore = true
     }
   }, [timeRange, effectiveDomain, selectedScope])
+
+  // Listen to instantaneous real-time socket events for specific domain
+  useEffect(() => {
+    if (!effectiveDomain) return
+    let ignore = false
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
+
+    const socket = io(apiBaseUrl, {
+      transports: ["websocket", "polling"],
+      withCredentials: true,
+      extraHeaders: {
+        "ngrok-skip-browser-warning": "true",
+      },
+    })
+
+    socket.emit('subscribe-domain', effectiveDomain)
+
+    socket.on('tracking:realtime:update', (payload) => {
+      if (!ignore) setRealtime(payload || null)
+    })
+
+    // Fallback: fetch initial state once
+    const fetchInitial = async () => {
+      try {
+        const data = await getTrackingRealtime({ domain: effectiveDomain })
+        if (!ignore) setRealtime(data || null)
+      } catch { /* ignore */ }
+    }
+    fetchInitial()
+
+    return () => {
+      ignore = true
+      socket.emit('unsubscribe-domain', effectiveDomain)
+      socket.disconnect()
+    }
+  }, [effectiveDomain])
 
   const metricCards = useMemo(() => {
     const data = cumulative || {}
